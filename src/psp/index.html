@@ -1,0 +1,81 @@
+<!-- title: PSP Classifieds for iPhone · Join the beta -->
+<section class="hero">
+  <img class="app-icon" src="/images/psp/icon-256.png" alt="PSP Classifieds app icon" width="112" height="112">
+  <h1>PSP Classifieds</h1>
+  <p class="tagline">The Park Slope Parents classifieds, as an iPhone app.</p>
+  <p class="lede">Browse For Sale, For Free and ISO posts from the community in a fast native app. Search everything, filter by hashtag, save the things you're eyeing, and get a notification when something you're looking for gets posted.</p>
+</section>
+<section class="signup" id="signup">
+  <div id="signup-ask">
+  <h2>Join the beta</h2>
+  <p class="intro">The app is in testing on TestFlight. Leave your email and I'll send you an invite.</p>
+  <form name="psp-beta" method="POST" action="/psp/thanks/" data-netlify="true" netlify-honeypot="company" id="signup-form">
+    <input type="hidden" name="form-name" value="psp-beta">
+    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <label class="field">
+      <span>Email</span>
+      <input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+    </label>
+    <label class="field">
+      <span>Name <em>(optional)</em></span>
+      <input type="text" name="name" autocomplete="name" placeholder="So I know who you are">
+    </label>
+    <button type="submit">Request an invite</button>
+    <p class="form-error" id="signup-error" role="alert" hidden>That didn't go through. Please try again in a minute.</p>
+  </form>
+  </div>
+  <div class="thanks" id="signup-thanks" hidden tabindex="-1">
+    <h2>You're on the list 🎉</h2>
+    <p>When your invite is ready you'll get an email from TestFlight. Open it on your iPhone to install the app.</p>
+  </div>
+  <p class="fine-print">You'll need an iPhone on iOS 17 or later and a Park Slope Parents login. Your email is only used to send the TestFlight invite.</p>
+</section>
+<section class="preview">
+  <img src="/images/psp/app.png" alt="The PSP Classifieds feed on an iPhone, showing posts with photos, prices and hashtags" width="395" height="852" loading="lazy">
+</section>
+<section class="features">
+  <div class="feature">
+    <h3>🔎 Search everything</h3>
+    <p>Full-text search across every post, not just titles.</p>
+  </div>
+  <div class="feature">
+    <h3>#️⃣ Filter by hashtag</h3>
+    <p>Tap a hashtag to narrow the feed, or combine a few with a date range.</p>
+  </div>
+  <div class="feature">
+    <h3>🔔 Alerts</h3>
+    <p>Get a push notification when a new post matches what you're looking for.</p>
+  </div>
+  <div class="feature">
+    <h3>🔖 Saved posts</h3>
+    <p>Bookmark posts to come back to, and see similar items on every post.</p>
+  </div>
+</section>
+<script>
+  (function () {
+    var form = document.getElementById('signup-form')
+    var ask = document.getElementById('signup-ask')
+    var thanks = document.getElementById('signup-thanks')
+    var error = document.getElementById('signup-error')
+    if (!form || !window.fetch || !window.URLSearchParams || !window.FormData) return
+    form.addEventListener('submit', function (event) {
+      event.preventDefault()
+      var button = form.querySelector('button')
+      button.disabled = true
+      error.hidden = true
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status)
+        ask.hidden = true
+        thanks.hidden = false
+        thanks.focus()
+      }).catch(function () {
+        error.hidden = false
+        button.disabled = false
+      })
+    })
+  })()
+</script>
